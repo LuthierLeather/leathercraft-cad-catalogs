@@ -14,3 +14,20 @@ downloaded by hand: the app fetches and installs them on its own.
 する革カタログの置き場です。ソースコードはありません。手動でダウンロードする
 必要もありません。ソフトウェア本体・使い方・FAQ は https://coffee-craft.net/ を
 ご覧ください。
+
+## web/ — browser mirror
+
+`web/` holds tree copies of the released `.lcc_ctlg` containers plus
+`web/index.json`, served to the web version of Leathercraft CAD via
+`raw.githubusercontent.com` (which, unlike Release assets and the
+coffee-craft.net versions index, sends CORS headers so browsers can
+fetch it). After publishing a release and updating the `catalogv4`
+lines in the versions index, run:
+
+```bash
+python3 tools/publish_web_mirror.py
+```
+
+and commit the regenerated `web/` — it downloads whatever the official
+versions index currently points at, so the mirror cannot drift from the
+desktop channel.
